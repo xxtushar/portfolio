@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tushar Singh — home</title>
+<meta name="description" content="Tushar Singh — AI full-stack engineer (SRM IST ’27). RAG pipelines, computer vision and the products around them. Open to AI engineering roles in Bangalore.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&amp;display=swap">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,600;1,700&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;family=Inter+Tight:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;background:#0A0A0A}
+.page{--desk:#0A0A0A;--dfg:#EDEDED;--dmu:rgba(237,237,237,.82);--card:rgba(237,237,237,.06);--ln:rgba(237,237,237,.2);--paper:#EDEDED;--ink:#0A0A0A;--p1:#EDEDED;--p2:#EDEDED;--p3:#EDEDED;--dk:#0A0A0A;--cream:#F5F5F5;--bg:#0D0D0D;--sf:#151515;--fg:#F5F5F5;--mu:rgba(245,245,245,.7);--l0:#111;--l1:#171717;--l2:#222;--l3:#333;--l4:#141414;--lw:#EDEDED;--lr:#F5F5F5;background:#0A0A0A;color:var(--dfg);color-scheme:dark}
+a{color:inherit;text-decoration:none}
+.mono{font-family:'JetBrains Mono',monospace}.sr{font-family:'Instrument Serif',serif;font-weight:400}
+.name{font-family:Caveat,cursive;font-weight:700;font-size:calc(clamp(4.5rem,16vw,7.5rem) * var(--hz,1));line-height:1;letter-spacing:-.01em;color:var(--hc,var(--cream));text-wrap:balance}
+.display{font-family:'Inter Tight','Instrument Sans',sans-serif;font-weight:800;font-size:calc(clamp(2.25rem,5.5vw,3.25rem) * var(--hz,1));line-height:1.05;letter-spacing:-.035em;color:var(--hc,var(--cream));text-wrap:balance}
+.title{font-family:'Inter Tight','Instrument Sans',sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.2;color:var(--hc,var(--cream))}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:calc(.75rem * var(--tz,1));font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--dfg)}
+.note{font-family:'Instrument Serif',serif;font-style:italic;font-size:calc(1.25rem * var(--tz,1));line-height:1.4;color:color-mix(in srgb,var(--hc,#F5F5F5) 68%,transparent)}
+.lk{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s cubic-bezier(.2,.8,.2,1),color .3s}.lk:hover{background-size:100% 1px}
+.r{animation:rise 1s cubic-bezier(.2,.8,.2,1) backwards}@keyframes rise{from{opacity:0;transform:translateY(18px);filter:blur(8px)}}
+.chip{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:999px;background:var(--paper);color:var(--ink);font-size:calc(.8125rem * var(--tz,1));font-weight:600;transition:transform .35s cubic-bezier(.3,1.6,.5,1),background-color .3s}.chip:hover{transform:translateY(-3px) rotate(-2deg);background:var(--p3)}
+.row{transition:background-color .3s,transform .45s cubic-bezier(.2,.8,.2,1)}.row:hover{background:rgba(237,237,237,.07);transform:translateX(4px)}
+.ring{animation:spin 26s linear infinite}.av:hover .ring{animation-duration:6s}
+.spin{animation:spin 48s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
+.pulse{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.3}}
+.scan{animation:scan 2.8s ease-in-out infinite alternate}@keyframes scan{from{top:6%}to{top:90%}}
+.grow{transform-origin:left;animation:grow 1.6s cubic-bezier(.2,.8,.2,1) both}@keyframes grow{from{transform:scaleX(0)}}
+.twinkle{display:inline-block;animation:tw 2.6s ease-in-out infinite}@keyframes tw{50%{transform:scale(.6) rotate(45deg);opacity:.6}}
+.thumb{transition:transform .6s cubic-bezier(.2,.8,.2,1)}a:hover .thumb{transform:scale(1.04)}
+[data-tilt]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .45s;background:radial-gradient(460px circle at var(--gx,50%) var(--gy,50%),rgba(245,245,245,.22),transparent 46%);z-index:2}
+[data-tilt]:hover::after{opacity:1}
+.page :focus-visible{outline:2px solid var(--cream);outline-offset:3px;border-radius:6px;scroll-margin:96px 0}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:300;padding:10px 16px;border-radius:999px;background:var(--cream);color:#0A0A0A;font-weight:600}.skip:focus-visible{top:12px}
+.lk:focus-visible{background-size:100% 1px}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.page ::placeholder{color:rgba(245,245,245,.45)}
+.lt{background:url(assets/img/liquid-text.webp) 0 0/640px auto repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ltflow 48s linear infinite}
+.ls{background-image:url(assets/img/liquid-text.webp)!important;background-size:420px auto!important;background-repeat:repeat!important;animation:lsflow 48s linear infinite}
+@keyframes ltflow{to{background-position:640px 1136.5px}}@keyframes lsflow{to{background-position:420px 745.8px}}
+.lk.lt:hover,.lk.lt:focus-visible{text-decoration:underline;text-decoration-color:#FFFFFF;text-decoration-thickness:1px;text-underline-offset:4px}
+.page{text-shadow:none}
+.page .display,.page .name,.page .title{text-shadow:0 1px 0 #d6d6d6,0 2px 0 #b4b4b4,0 3px 0 #939393,0 4px 0 #727272,0 9px 18px rgba(0,0,0,.7)}
+.page .twinkle,.page .pulse,.page .r,.page .spin,.page .scan,.page .lt,.page .ls{animation:none!important}
+/* ── type: one thin display voice, size-specific tracking (Apple: tighten large, loosen small) ── */
+.page .name{font-family:Montserrat,'Inter Tight',sans-serif!important;font-weight:100!important;font-size:calc(clamp(3.25rem,11vw,6.25rem) * var(--hz,1))!important;letter-spacing:-.04em!important;line-height:1!important}
+.page .display{font-family:Montserrat,'Inter Tight',sans-serif!important;font-weight:200!important;font-size:calc(clamp(2rem,5vw,3rem) * var(--hz,1));letter-spacing:-.03em;line-height:1.08}
+.page .title{font-family:Montserrat,'Inter Tight',sans-serif;font-weight:600;letter-spacing:-.015em}
+.page .eyebrow{letter-spacing:.08em}
+.page p{letter-spacing:0}
+/* depth without extrusion: thin type stays crisp, lifted off the relief by a soft shadow */
+.page .display,.page .name{text-shadow:0 2px 16px rgba(0,0,0,.35)}
+.page .title{text-shadow:none}
+.page footer p,.page footer a{font-size:.9375rem}
+/* ── materials: translucent surfaces over the relief; bigger surface = thicker glass ── */
+.page .glass{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025));-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 30px -22px rgba(0,0,0,.85)}
+.page .glass-lg{background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.02));-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 30px 60px -34px rgba(0,0,0,.9)}
+.page .row{transition:background-color .25s ease}
+@media (hover:hover){.page .row:hover{background:rgba(255,255,255,.04)}}
+.page a,.page button,.page .chip,.page [data-press]{transform-origin:center;will-change:transform}
+@media (prefers-reduced-transparency:reduce){.page .glass,.page .glass-lg{-webkit-backdrop-filter:none;backdrop-filter:none;background:#151515}}
+@media (prefers-contrast:more){.page .glass,.page .glass-lg{background:#111;border-color:rgba(255,255,255,.45)}}
+/* ── phones: stack the cards, keep touch targets ── */
+@media (max-width:640px){.page .row{grid-template-columns:1fr!important;gap:4px!important}.page .row>div:last-child{order:-1;display:flex;flex-wrap:wrap;gap:0 10px;text-align:left!important;font-size:.8125rem!important}}
+@media (max-width:640px){.page article{grid-template-columns:1fr!important}.page ul[aria-label=Highlights]{grid-template-columns:1fr!important}}
+.page .glass-panel{position:relative;margin:clamp(20px,4vw,40px) 0 clamp(32px,6vw,64px);padding:clamp(20px,4vw,44px);border-radius:32px;background:linear-gradient(180deg,rgba(18,14,24,.46),rgba(10,10,10,.34));-webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%);border:1px solid rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 40px 80px -40px rgba(0,0,0,.9)}
+/* one glass layer only: surfaces inside the panel become quiet insets, not more glass */
+.page .glass-panel .glass,.page .glass-panel .glass-lg{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.035);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+@media (prefers-reduced-transparency:reduce){.page .glass-panel{-webkit-backdrop-filter:none;backdrop-filter:none;background:#121014}}
+@media (prefers-contrast:more){.page .glass-panel{background:#0E0E0E;border-color:rgba(255,255,255,.45)}}
+::selection{background:#EDEDED;color:#0A0A0A}
+button:active,.chip:active{transform:scale(.97);transition:transform .1s ease-out}
+.chip.crm{background:var(--cream);color:#0A0A0A}.chip.ghost{background:transparent;color:var(--dfg);box-shadow:inset 0 0 0 1px var(--dfg)}.chip.ghost:hover{background:rgba(237,237,237,.12)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ── v7 design system: 3 voices (Montserrat display, Instrument Sans text, JetBrains Mono labels), one accent ── */
+.page{--acc:#fa7319;--dmu:rgba(237,237,237,.86)}
+.page .name{font-weight:200!important}
+.page .display{font-weight:300!important;font-family:Montserrat,sans-serif!important}
+.page .note{font-family:'Instrument Sans',system-ui,sans-serif!important;font-style:normal!important;font-size:calc(1rem * var(--tz,1))!important;color:var(--dmu)!important;line-height:1.5}
+.page .sec-h{margin-bottom:24px;text-align:center}
+.page .sec-h .note{margin-top:6px!important}
+.page .role{font-weight:500;font-style:normal;color:var(--dmu);font-size:calc(.9375rem * var(--tz,1))}
+.page nav a[aria-current=page]{text-decoration-color:var(--acc)!important}
+.page .mono{letter-spacing:.01em}
+.page .eyebrow{font-size:calc(.8125rem * var(--tz,1))}
+/* separate glass cards: the grass shows in the gaps; bigger card = heavier tint for steady contrast */
+.page .card{position:relative;margin:20px 0;padding:clamp(22px,4vw,40px)!important;border-radius:28px;background:linear-gradient(180deg,rgba(14,14,16,.66),rgba(10,10,12,.56));-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 30px 60px -30px rgba(0,0,0,.85)}
+.page .card:first-child{margin-top:clamp(20px,4vw,40px)}
+.page .glass-lg{background:linear-gradient(180deg,rgba(14,14,16,.66),rgba(10,10,12,.56))!important;-webkit-backdrop-filter:blur(18px) saturate(140%)!important;backdrop-filter:blur(18px) saturate(140%)!important;border:1px solid rgba(255,255,255,.09)!important}
+.page .card .glass,.page .card .glass-lg{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(255,255,255,.04)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)!important}
+.page .card .row{padding-left:12px!important;padding-right:12px!important}
+/* touch targets */
+.page article a.lk,.page footer a{display:inline-flex;align-items:center;min-height:32px}
+.page footer a{min-height:44px;padding:0 4px}
+@media (max-width:520px){.page nav{gap:2px!important;letter-spacing:.04em!important}.page nav a{padding:0 8px!important}}
+@media (prefers-reduced-transparency:reduce){.page .card,.page .glass-lg{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#111113!important}}
+@media (prefers-contrast:more){.page .card,.page .glass-lg{background:#0B0B0C!important;border-color:rgba(255,255,255,.45)!important}}
+/* footer: its own small glass card so it stays readable over the grass */
+.page footer{max-width:800px;margin:20px auto clamp(28px,5vw,48px);padding:20px 24px!important;border-radius:24px;background:linear-gradient(180deg,rgba(14,14,16,.66),rgba(10,10,12,.56));-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border:1px solid rgba(255,255,255,.08)}
+@media (max-width:860px){.page footer{margin-left:20px;margin-right:20px}}
+@media (prefers-reduced-transparency:reduce){.page footer{-webkit-backdrop-filter:none;backdrop-filter:none;background:#111113}}
+/* experience: proof links */
+.page .xp-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin-top:6px}
+.page .cert-tick{display:inline-grid;place-items:center;width:16px;height:16px;margin-right:6px;border-radius:50%;background:var(--acc);color:#0A0A0A;font-size:10px;font-weight:800;line-height:1;text-shadow:none}
+/* name: one weight, two tones, an orange full stop. Simple, flat, no hover */
+.page .name-3d{margin-top:22px}
+.page #hero-h{margin:0!important;padding:0 .04em .08em;font-family:Montserrat,sans-serif!important;font-size:calc(clamp(3rem,9.6vw,6.25rem) * var(--hz,1))!important;line-height:1!important;letter-spacing:-.05em!important;font-weight:500!important;color:#F4F3EF!important;-webkit-text-fill-color:currentColor;background:none!important;white-space:nowrap;text-shadow:0 12px 34px rgba(0,0,0,.55)!important}
+.page #hero-h .n2{color:rgba(244,243,239,.5)}
+.page #hero-h .n-dot{color:var(--acc)}
+@media (max-width:520px){.page #hero-h{white-space:normal}}
+/* name: Originkit Mesh Text — drag the cursor through the name; fringe in the site's orange + silver */
+.page .name-3d{position:relative}
+.page .name-mesh{position:absolute;top:-30px;bottom:-30px;left:-7%;right:-7%;visibility:hidden;pointer-events:none;cursor:crosshair;touch-action:pan-y}
+.page .name-mesh canvas{display:block;width:100%;height:100%;filter:drop-shadow(0 12px 22px rgba(0,0,0,.5))}
+.page .name-3d.mesh-on .name-mesh{visibility:visible;pointer-events:auto}
+.page .name-3d.mesh-on #hero-h,.page .name-3d.mesh-on #hero-h *{color:transparent!important;text-shadow:none!important}
+/* avatar */
+.page [data-av]{position:relative}
+.page [data-av] originkit-avatar{display:block;width:100%;height:100%}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo:wdth,wght@62..125,800..900&amp;family=Great+Vibes&amp;family=Montserrat:wght@500..800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.lt{background:url(assets/img/liquid-text.webp) 0 0/640px auto repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ltflow 48s linear infinite}
+.ls{background-image:url(assets/img/liquid-text.webp)!important;background-size:420px auto!important;background-repeat:repeat!important;animation:lsflow 48s linear infinite}
+@keyframes ltflow{to{background-position:640px 1136.5px}}@keyframes lsflow{to{background-position:420px 745.8px}}
+.lk.lt:hover,.lk.lt:focus-visible{text-decoration:underline;text-decoration-color:#FFFFFF;text-decoration-thickness:1px;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){.lt,.ls{animation:none}}
+/* film-title lockup: condensed cream word, a script laid over it, a byline and credits */
+/* opening: blurred scene, then simply the name: script over a bold condensed line, one colour */
+.t-lock{position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:left;max-width:100%}
+.t-lock{isolation:isolate}
+/* poster block: every line set to the same width, heavy grotesque, letters growing across SINGH, starbursts behind */
+.t-row{position:relative;z-index:1;display:block;white-space:nowrap;font-family:Archivo,'Arial Black',Impact,sans-serif;font-weight:900;text-transform:uppercase;color:var(--ink);line-height:.76}
+.t-row>span{display:inline-block;font-size:100px;transform-origin:0 0}
+.t-row.r1>span{font-stretch:125%;letter-spacing:-.012em}
+.t-row.r2{margin-top:.02em}
+.t-row.r2>span{display:inline-flex;align-items:baseline;font-stretch:68%;letter-spacing:.012em}
+.t-row.r2>span>span{display:inline-block;transform-origin:50% 100%;will-change:transform}
+.t-lock{transform-origin:50% 50%;will-change:transform;cursor:default;-webkit-user-select:none;user-select:none}
+.t-star{position:absolute;z-index:0;pointer-events:none;overflow:visible;transform-origin:50% 50%}
+.t-star.a{width:36%;right:-11%;top:-22%}
+.t-ast{position:absolute;z-index:2;width:clamp(16px,4%,26px);left:-6%;top:-4%;color:var(--ink);overflow:visible}
+/* frosted layer over the live grass; a soft clear spot follows the pointer so the blades can be seen reacting */
+.t-frost{position:absolute;inset:0;pointer-events:none;--mx:50%;--my:50%;--r:0px;background:rgba(10,10,12,.24);-webkit-backdrop-filter:blur(12px) saturate(108%) brightness(.86);backdrop-filter:blur(12px) saturate(108%) brightness(.86);-webkit-mask-image:radial-gradient(circle at var(--mx) var(--my),rgba(0,0,0,.12) 0,rgba(0,0,0,.12) calc(var(--r) * .38),#000 var(--r));mask-image:radial-gradient(circle at var(--mx) var(--my),rgba(0,0,0,.12) 0,rgba(0,0,0,.12) calc(var(--r) * .38),#000 var(--r))}
+@media (prefers-reduced-transparency:reduce){.t-frost{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(10,10,12,.84);-webkit-mask-image:none;mask-image:none}}
+/* PORTFOLIO: a quiet, widely tracked line between two hairlines */
+.t-sub{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,26px);margin-top:clamp(18px,2.6vw,34px);font:500 clamp(.78rem,1.25vw,1.02rem)/1 'Instrument Sans',system-ui,sans-serif;text-transform:uppercase;color:rgba(239,230,207,.82);white-space:nowrap}
+.t-sub-w{letter-spacing:.62em;padding-left:.62em}
+.t-rule{display:block;width:clamp(28px,6vw,84px);height:1px;background:linear-gradient(90deg,rgba(239,230,207,0),rgba(239,230,207,.7))}
+.t-rule.r{background:linear-gradient(270deg,rgba(239,230,207,0),rgba(239,230,207,.7))}
+.t-rule.l{transform-origin:right center}.t-rule.r{transform-origin:left center}
+[data-i=inner]{text-shadow:0 1px 2px rgba(0,0,0,.75)}
+button:focus-visible{outline:2px solid #F5F5F5;outline-offset:3px}
+button:active{transform:scale(.97);transition:transform .1s ease-out}
+</style>
+<script src="assets/js/motion.js" defer></script>
+<script src="assets/js/aetherglint.js" defer></script>
+<script src="assets/js/originkit-mesh-text.js" defer></script>
+<script src="assets/js/dc-lite.js" defer></script>
+<script src="assets/js/pages/index.js" defer></script>
+</head>
+<body>
+<div data-component="Main" class="page" data-ref="setRoot" style="min-height: 100vh; font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 1rem; line-height: 1.55; position: relative; overflow-x: hidden">
+<canvas data-m="relief" aria-hidden="true" style="position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; background: #060607 url(assets/img/grass-still.jpg) center bottom / max(100%, 1200px) auto no-repeat; "></canvas>
+<svg aria-hidden="true" style="position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .06; mix-blend-mode: overlay"><filter id="ts-grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#ts-grain)"></rect></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header style="position: sticky; top: 0; z-index: 60; display: flex; justify-content: center; align-items: center; padding: calc(10px * var(--sp, 1)) calc(20px * var(--sp, 1)); background: color-mix(in srgb, #0A0A0A 52%, transparent); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); box-shadow: inset 0 -1px 0 rgba(255,255,255,.06); --hc: #F5F5F5; --dfg: #EDEDED; --dmu: color-mix(in srgb, #EDEDED 82%, transparent); color: var(--dfg); --hz: 1; --tz: 1; --sp: 1">
+<nav aria-label="Primary" style="display: flex; align-items: center; gap: clamp(4px, 2vw, 22px); font-size: calc(0.8125rem * var(--tz, 1)); font-weight: 600; letter-spacing: 0.08em">
+<a class="lk" href="index.html" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px; color: #ffffff; background: none; -webkit-text-fill-color: currentcolor">HOME</a>
+<a class="lk" href="work.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; color: #ffffff; background: none; -webkit-text-fill-color: currentcolor">WORK</a>
+<a href="index.html" aria-label="Tushar Singh, home" data-on-pointermove="fx.mag" data-on-pointerleave="fx.unmag" style="display: grid; place-items: center; min-width: 44px; height: 44px; margin: 0 6px"><span class="title" style="font-family: Caveat, cursive; font-size: calc(1.875rem * var(--hz, 1)); line-height: 1">ts.</span></a>
+<a class="lk" title="Opens an email to ask for my resume" href="mailto:ts444793@gmail.com?subject=Resume%20request%20%E2%80%94%20Tushar%20Singh" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; color: #ffffff; background: none; -webkit-text-fill-color: currentcolor">RESUME</a>
+<a class="lk" href="contact.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; color: #ffffff; background: none; -webkit-text-fill-color: currentcolor">SAY HI</a>
+</nav>
+<span aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(237,237,237,.45), transparent)"></span>
+</header>
+<main id="main" tabindex="-1" style="position: relative; max-width: 840px; margin: 0 auto; padding: 0 20px">
+<template data-if="intro"><div data-component="Intro" data-import-props='{"onReveal":"introReveal","onDone":"introDone"}' data-ref="setRoot" role="region" aria-label="Opening animation" style="position: fixed; inset: 0; z-index: 200; background: transparent;  color: #EDEDED; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden; color-scheme: dark">
+<canvas data-i="relief" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: none"></canvas>
+<div data-i="frost" class="t-frost" aria-hidden="true"></div>
+<div data-i="inner" style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: calc(36px * 1) calc(clamp(20px, 4vw, 64px) * 1) calc(32px * 1)">
+<div data-i="edge" style="display: flex; justify-content: space-between; gap: 16px; font-size: calc(1rem * 1); "><span style="font-weight: 600">AI Full-stack Engineer</span><span style="display: inline-flex; align-items: center; gap: 16px">Portfolio — 2026 <span aria-hidden="true" style="font-size: 1.375rem">→</span></span></div>
+<div data-i="stage" style="position: relative; display: grid; place-items: center; ">
+<div class="t-lock" data-i="lock" style="--acc: #fa7319; --ink: #fa7319; width: min(calc(100vw - 112px), calc(520px * 1), 62vh)">
+<svg data-i="star" class="t-star a" viewBox="-100 -100 200 200" aria-hidden="true" style="fill: #EFE6CF; "><polygon points="-1.7,-81.3 11.6,-40.4 43.3,-74.3 30.5,-33.9 73.3,-47.9 40.1,-13.0 96.2,-0.9 42.2,9.3 84.8,50.7 31.3,31.9 35.5,70.6 9.5,42.8 3.4,80.5 -11.4,46.8 -42.4,80.3 -32.0,30.9 -69.0,39.3 -41.0,13.3 -87.4,-1.9 -44.9,-11.0 -73.5,-41.9 -32.2,-34.5 -47.7,-77.1 -12.4,-47.0"></polygon></svg>
+<svg data-i="ast" class="t-ast" viewBox="0 0 24 24" aria-hidden="true" style=""><path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+<div data-i="sig" data-fit="1" class="t-row r1" style=""><span aria-hidden="true">Tushar</span></div>
+<div data-i="word" data-fit="1" data-sy="1.06" class="t-row r2"><span aria-hidden="true"><span style="font-size: 0.800em">S</span><span style="font-size: 0.850em">I</span><span style="font-size: 0.900em">N</span><span style="font-size: 0.950em">G</span><span style="font-size: 1.000em">H</span></span></div>
+<span data-i="sub" class="t-sub" aria-hidden="true" style=""><span data-i="rule" class="t-rule l"></span><span data-i="subw" class="t-sub-w">Portfolio</span><span data-i="rule" class="t-rule r"></span></span>
+</div>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; pointer-events: none">Tushar SINGH, Portfolio</span>
+</div>
+<div data-i="edge" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 10px; width: min(320px, 45%)">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase">loading the good stuff</span>
+<span style="display: block; height: 2px; border-radius: 2px; overflow: hidden; background: rgba(237,237,237,.2)"><span data-i="bar" style="display: block; height: 100%; background: #EDEDED; transform-origin: left"></span></span>
+</div>
+<div style="display: flex; align-items: flex-end; gap: 24px">
+<button type="button" data-on-click="skip" style="min-height: 44px; padding: 0 18px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: 500 0.875rem 'Instrument Sans', sans-serif; cursor: pointer; white-space: nowrap">skip →</button>
+
+<span aria-hidden="true" style="font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(3rem, 7vw, 6rem); line-height: 0.85; letter-spacing: 0.01em; color: #EFE6CF; font-variant-numeric: tabular-nums; "><span data-h="count">100</span></span>
+</div>
+</div>
+</div>
+</div></template>
+
+<section class="card" aria-labelledby="hero-h" style="position: relative; padding: calc(48px * var(--sp, 1)) 0 calc(32px * var(--sp, 1)); display: flex; flex-direction: column; align-items: center; text-align: center; --hc: #F5F5F5; --dfg: #EDEDED; --dmu: color-mix(in srgb, #EDEDED 82%, transparent); color: var(--dfg); --hz: 1; --tz: 1; --sp: 1">
+<div class="av" data-on-pointermove="fx.tilt" data-on-pointerleave="fx.untilt" data-tilt="18" style="position: relative; width: 236px; height: 236px; display: grid; place-items: center">
+<svg class="ring" aria-hidden="true" viewBox="0 0 236 236" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible"><defs><path id="ts-ring" d="M118,118 m-101,0 a101,101 0 1,1 202,0 a101,101 0 1,1 -202,0"></path></defs><text style="font-family: 'JetBrains Mono', monospace; font-size: 11px; fill: #EDEDED"><textPath href="#ts-ring" textLength="634.6" lengthAdjust="spacing">AI FULL-STACK ENGINEER ✦ OPEN TO WORK ✦ AI FULL-STACK ENGINEER ✦ OPEN TO WORK ✦&nbsp;</textPath></text></svg>
+<div data-av="" role="img" aria-label="Avatar of Tushar Singh — it follows your cursor; tap it" style="width: 152px; height: 152px; border-radius: 50%; overflow: hidden; cursor: pointer; background: #666360 url(assets/img/avatar-still.svg) center / cover no-repeat; box-shadow: 0 0 0 1px rgba(255,255,255,.16), 0 24px 60px -20px rgba(0,0,0,.75)"></div>
+</div>
+<div class="name-3d"><h1 id="hero-h" class="name" aria-label="Tushar Singh" style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 100; letter-spacing: -1.4px; font-size: 100px"><span class="n1">Tushar</span> <span class="n2">Singh</span><span class="n-dot" aria-hidden="true">.</span></h1><div class="name-mesh" aria-hidden="true"><canvas></canvas></div></div>
+<p style="margin: 20px 0 0; font-size: calc(1.1875rem * var(--tz, 1)); font-family: Montserrat, sans-serif; font-weight: 500; letter-spacing: -.01em">AI Full-stack Engineer</p>
+
+<div style="margin-top: 20px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 6px 6px 16px; border-radius: 12px; background: #EDEDED; color: #0D0D0D">
+<span class="mono" style="font-size: calc(0.9375rem * var(--tz, 1)); font-weight: 700">% npx hey-tushar</span>
+<button type="button" data-on-click="copyNpx" aria-label="Copy the command" style="min-width: 44px; height: 36px; padding: 0 10px; border-radius: 8px; border: 0; background: rgba(13,13,13,.14); color: #0D0D0D; font: 500 0.75rem 'JetBrains Mono', monospace; cursor: pointer"><span data-h="npxLabel">copy</span></button><span class="vh" role="status" aria-live="polite"><span data-h="npxStatus"></span></span>
+</div>
+<p style="margin: 28px 0 0; max-width: 58ch; color: var(--dmu); font-size: calc(1.0625rem * var(--tz, 1)); line-height: 1.65; text-wrap: pretty">I build full-stack products with AI in the loop. The latest is ResumeIQ, a resume analyser on Next.js, pgvector and Claude. Before that, a car-damage detection model and an Excel-to-MySQL import toolkit used by a PG platform’s admin panel.</p>
+<ul aria-label="Highlights" style="list-style: none; margin: 28px 0 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<li class="glass" style="padding: 18px 16px; border-radius: 16px"><div class="title" style="font-size: calc(1.375rem * var(--hz, 1))">100+ users</div><div style="margin-top: 4px; color: var(--dmu); font-size: calc(0.875rem * var(--tz, 1))">on Pourfect, my own product</div></li>
+<li class="glass" style="padding: 18px 16px; border-radius: 16px"><div class="title" style="font-size: calc(1.375rem * var(--hz, 1))">4 shipped projects</div><div style="margin-top: 4px; color: var(--dmu); font-size: calc(0.875rem * var(--tz, 1))">from computer vision to an npm package</div></li>
+</ul>
+</section>
+
+<section class="card" aria-labelledby="xp-h" style="position: relative; padding: calc(48px * var(--sp, 1)) 0 calc(24px * var(--sp, 1)); --hc: #F5F5F5; --dfg: #EDEDED; --dmu: color-mix(in srgb, #EDEDED 82%, transparent); color: var(--dfg); --hz: 1; --tz: 1; --sp: 1">
+<div class="sec-h"><h2 id="xp-h" class="display" style="margin: 0; font-style: normal; text-decoration-line: none; font-family: Caveat, sans-serif"><b>Experience</b></h2></div>
+<ul style="list-style: none; margin: 0; padding: 0">
+<li><div class="row" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start; padding: 16px; border-radius: 16px">
+<div><div class="title" style="font-size: calc(1.125rem * var(--hz, 1)); line-height: 1.3; font-weight: 700; color: #ffffff">QTiminds</div><div class="role">Software development intern</div><p style="margin: 6px 0 0; color: var(--dmu); font-size: calc(0.9375rem * var(--tz, 1)); line-height: 1.5; text-wrap: pretty">Built excel-sync, an Excel-to-MySQL toolkit that lets admins of a PG-accommodation platform bulk-onboard property data, with a validated REST API behind the admin upload.</p><div class="xp-links"><a class="lk" href="work.html" style="display: inline-flex; align-items: center; min-height: 32px; font-size: calc(0.8125rem * var(--tz, 1)); font-weight: 600">▸ See excel-sync</a><a class="lk cert" href="https://drive.google.com/file/d/1asX0G_cyxkofzlakcqiAcLNkbozRQbqK/view?usp=sharing" target="_blank" rel="noopener" aria-label="QTiminds internship completion certificate (Google Drive, opens in a new tab)" style="display: inline-flex; align-items: center; min-height: 32px; font-size: calc(0.8125rem * var(--tz, 1)); font-weight: 600"><span aria-hidden="true" class="cert-tick">✓</span>Internship certificate ↗</a></div></div>
+<div style="text-align: right; font-size: calc(0.875rem * var(--tz, 1)); line-height: 1.5"><div style="font-variant-numeric: tabular-nums; font-weight: 500; color: #FFFFFF">Sep 2026 – Dec 2026</div><div style="color: var(--dmu)">Hyderabad</div></div>
+</div></li>
+<li><div class="row" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start; padding: 16px; border-radius: 16px">
+<div><div class="title" style="font-size: calc(1.125rem * var(--hz, 1)); line-height: 1.3; font-weight: 700; color: #ffffff">Cognifyz Technologies</div><div class="role">Full-stack development intern</div><p style="margin: 6px 0 0; color: var(--dmu); font-size: calc(0.9375rem * var(--tz, 1)); line-height: 1.5; text-wrap: pretty">Built AWS Lambda pipelines, REST APIs and GitHub Actions CI/CD for a Node.js and Python backend.</p><div class="xp-links"><a class="lk cert" href="https://drive.google.com/file/d/1QSyufK5il88QzWZpgblsvC_WumvTScEZ/view?usp=sharing" target="_blank" rel="noopener" aria-label="Cognifyz Technologies internship certificate (Google Drive, opens in a new tab)" style="display: inline-flex; align-items: center; min-height: 32px; font-size: calc(0.8125rem * var(--tz, 1)); font-weight: 600"><span aria-hidden="true" class="cert-tick">✓</span>Internship certificate ↗</a></div></div>
+<div style="text-align: right; font-size: calc(0.875rem * var(--tz, 1)); line-height: 1.5"><div style="font-variant-numeric: tabular-nums; font-weight: 500; color: #FFFFFF">Nov 2025 – Jan 2026</div><div style="color: var(--dmu)">Pune</div></div>
+</div></li>
+<li><div class="row" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start; padding: 16px; border-radius: 16px">
+<div><div class="title" style="font-size: calc(1.125rem * var(--hz, 1)); line-height: 1.3; font-weight: 700; color: #ffffff">ISTE — SRM IST chapter</div><div class="role">Student head</div><p style="margin: 6px 0 0; color: var(--dmu); font-size: calc(0.9375rem * var(--tz, 1)); line-height: 1.5; text-wrap: pretty">Lead the college chapter of the Indian Society for Technical Education.</p><div class="xp-links"><a class="lk cert" href="https://drive.google.com/file/d/1eq4TOkMlSJGJrHTCta45RRjs7U2EWwRq/view?usp=sharing" target="_blank" rel="noopener" aria-label="ISTE student membership certificate (Google Drive, opens in a new tab)" style="display: inline-flex; align-items: center; min-height: 32px; font-size: calc(0.8125rem * var(--tz, 1)); font-weight: 600"><span aria-hidden="true" class="cert-tick">✓</span>ISTE membership certificate ↗</a></div></div>
+<div style="text-align: right; font-size: calc(0.875rem * var(--tz, 1)); line-height: 1.5"><div style="color: var(--dmu)">Ghaziabad</div></div>
+</div></li>
+</ul>
+</section>
+
+<section class="card" aria-labelledby="sk-h" style="position: relative; padding: calc(40px * var(--sp, 1)) 0 calc(24px * var(--sp, 1)); --hc: #F5F5F5; --dfg: #EDEDED; --dmu: color-mix(in srgb, #EDEDED 82%, transparent); color: var(--dfg); --hz: 1; --tz: 1; --sp: 1">
+<div class="sec-h"><h2 id="sk-h" class="display" style="margin: 0; font-weight: 700"><b>Skills</b></h2><p class="note" style="margin: 10px 0 0">Primary skills each show up in a project on the Work page</p></div>
+<div style="margin-top: 22px">
+<div class="eyebrow" style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true">+</span>primary — used in my projects</div>
+<div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px"><span class="chip ">Python</span><span class="chip ">TypeScript</span><span class="chip ">React</span><span class="chip ">Next.js</span><span class="chip ">Node.js</span><span class="chip ">REST APIs</span><span class="chip ">RAG · pgvector</span><span class="chip ">Claude &amp; Gemini APIs</span><span class="chip ">Supabase</span><span class="chip ">MySQL</span><span class="chip ">n8n</span></div>
+</div>
+<div style="margin-top: 22px">
+<div class="eyebrow" style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true">+</span>also worked with</div>
+<div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px"><span class="chip ghost">OpenCV · CNNs</span><span class="chip ghost">TensorFlow</span><span class="chip ghost">FastAPI</span><span class="chip ghost">OpenAI API</span><span class="chip ghost">Docker</span><span class="chip ghost">AWS Lambda · EC2 · S3</span><span class="chip ghost">GitHub Actions</span><span class="chip ghost">MongoDB</span><span class="chip ghost">PostgreSQL</span><span class="chip ghost">Figma</span></div>
+</div>
+</section>
+
+<section class="card" aria-labelledby="ed-h" style="position: relative; padding: calc(48px * var(--sp, 1)) 0 calc(24px * var(--sp, 1)); --hc: #F5F5F5; --dfg: #EDEDED; --dmu: color-mix(in srgb, #EDEDED 82%, transparent); color: var(--dfg); --hz: 1; --tz: 1; --sp: 1">
+<div class="sec-h"><h2 id="ed-h" class="display" style="margin: 0"><b>Education</b></h2></div>
+<ul style="list-style: none; margin: 0; padding: 0">
+<li><div class="row" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start; padding: 16px; border-radius: 16px">
+<div><div class="title" style="font-size: calc(1.125rem * var(--hz, 1)); line-height: 1.3; font-weight: 700; color: #ffffff">SRM Institute of Science and Technology</div><div class="role">B.Tech, Computer Science &amp; Engineering</div></div>
+<div style="text-align: right; font-size: calc(0.875rem * var(--tz, 1)); line-height: 1.5"><div style="font-variant-numeric: tabular-nums; font-weight: 500; color: #FFFFFF">2023 – 2027</div><div style="color: var(--dmu)">Ghaziabad</div></div>
+</div></li>
+<li><div class="row" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start; padding: 16px; border-radius: 16px">
+<div><div class="title" style="font-size: calc(1.125rem * var(--hz, 1)); line-height: 1.3; font-weight: 700; color: #ffffff">Stella Maris Convent School</div><div class="role">Class XII · CBSE · 79%</div></div>
+<div style="text-align: right; font-size: calc(0.875rem * var(--tz, 1)); line-height: 1.5"><div style="font-variant-numeric: tabular-nums; font-weight: 500; color: #FFFFFF">2022</div><div style="color: var(--dmu)">Sultanpur</div></div>
+</div></li>
+<li><div class="row" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start; padding: 16px; border-radius: 16px">
+<div><div class="title" style="font-size: calc(1.125rem * var(--hz, 1)); line-height: 1.3; font-weight: 700; color: #ffffff">Stella Maris Convent School</div><div class="role">Class X · CBSE · 90%</div></div>
+<div style="text-align: right; font-size: calc(0.875rem * var(--tz, 1)); line-height: 1.5"><div style="color: var(--dmu)">Sultanpur</div></div>
+</div></li>
+</ul>
+</section>
+
+</main>
+<footer style="position: relative; padding: calc(72px * var(--sp, 1)) calc(20px * var(--sp, 1)) calc(64px * var(--sp, 1)); text-align: center; color: var(--dmu); font-size: calc(0.875rem * var(--tz, 1)); --hc: #F5F5F5; --dfg: #EDEDED; --dmu: color-mix(in srgb, #EDEDED 82%, transparent); color: var(--dfg); --hz: 1; --tz: 1; --sp: 1">
+<div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 14px; color: var(--dfg); font-weight: 500"><a class="lk" href="https://github.com/xxtushar" style="font-size: 15px">GitHub</a><a class="lk" href="https://www.linkedin.com/in/tusharsingh54" style="font-size: 15px">LinkedIn</a><a class="lk" href="https://codepen.io/buqzcgde-the-scripter" style="font-size: 15px">CodePen</a><a class="lk" href="mailto:ts444793@gmail.com" style="font-size: 15px">Email</a></div>
+<p style="margin: 0; font-size: 15px">Designed &amp; built by Tushar · <span style="font-variant-numeric: tabular-nums"><span data-h="now">--:--</span></span> IST in Ghaziabad · © 2026</p>
+<p style="margin: 8px 0 0; font-size: 13px">Avatar art: “Adventurer Neutral” by Lisa Wischofsky, <a class="lk" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="min-height: 24px">CC BY 4.0</a>, via OriginKit</p>
+</footer>
+</div>
+</body>
+</html>

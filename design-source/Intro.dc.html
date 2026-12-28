@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Opening animation — Tushar Singh</title>
+<script src="./support.js"></script>
+<script src="/_blob/c30fadf7543c00cad85aa58c319884c7"></script>
+<script src="/_blob/d08a2f63c24fd63f278750a3b6e138e1"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo:wdth,wght@62..125,800..900&amp;family=Great+Vibes&amp;family=Montserrat:wght@500..800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.lt{background:url(/_blob/8c1b7e1c647de81f56fe12b9e7ac077c) 0 0/640px auto repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ltflow 48s linear infinite}
+.ls{background-image:url(/_blob/8c1b7e1c647de81f56fe12b9e7ac077c)!important;background-size:420px auto!important;background-repeat:repeat!important;animation:lsflow 48s linear infinite}
+@keyframes ltflow{to{background-position:640px 1136.5px}}@keyframes lsflow{to{background-position:420px 745.8px}}
+.lk.lt:hover,.lk.lt:focus-visible{text-decoration:underline;text-decoration-color:#FFFFFF;text-decoration-thickness:1px;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){.lt,.ls{animation:none}}
+/* film-title lockup: condensed cream word, a script laid over it, a byline and credits */
+/* opening: blurred scene, then simply the name: script over a bold condensed line, one colour */
+.t-lock{position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:left;max-width:100%}
+.t-lock{isolation:isolate}
+/* poster block: every line set to the same width, heavy grotesque, letters growing across SINGH, starbursts behind */
+.t-row{position:relative;z-index:1;display:block;white-space:nowrap;font-family:Archivo,'Arial Black',Impact,sans-serif;font-weight:900;text-transform:uppercase;color:var(--ink);line-height:.76}
+.t-row>span{display:inline-block;font-size:100px;transform-origin:0 0}
+.t-row.r1>span{font-stretch:125%;letter-spacing:-.012em}
+.t-row.r2{margin-top:.02em}
+.t-row.r2>span{display:inline-flex;align-items:baseline;font-stretch:68%;letter-spacing:.012em}
+.t-row.r2>span>span{display:inline-block;transform-origin:50% 100%;will-change:transform}
+.t-lock{transform-origin:50% 50%;will-change:transform;cursor:default;-webkit-user-select:none;user-select:none}
+.t-star{position:absolute;z-index:0;pointer-events:none;overflow:visible;transform-origin:50% 50%}
+.t-star.a{width:36%;right:-11%;top:-22%}
+.t-ast{position:absolute;z-index:2;width:clamp(16px,4%,26px);left:-6%;top:-4%;color:var(--ink);overflow:visible}
+/* frosted layer over the live grass; a soft clear spot follows the pointer so the blades can be seen reacting */
+.t-frost{position:absolute;inset:0;pointer-events:none;--mx:50%;--my:50%;--r:0px;background:rgba(10,10,12,.24);-webkit-backdrop-filter:blur(12px) saturate(108%) brightness(.86);backdrop-filter:blur(12px) saturate(108%) brightness(.86);-webkit-mask-image:radial-gradient(circle at var(--mx) var(--my),rgba(0,0,0,.12) 0,rgba(0,0,0,.12) calc(var(--r) * .38),#000 var(--r));mask-image:radial-gradient(circle at var(--mx) var(--my),rgba(0,0,0,.12) 0,rgba(0,0,0,.12) calc(var(--r) * .38),#000 var(--r))}
+@media (prefers-reduced-transparency:reduce){.t-frost{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(10,10,12,.84);-webkit-mask-image:none;mask-image:none}}
+/* PORTFOLIO: a quiet, widely tracked line between two hairlines */
+.t-sub{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,26px);margin-top:clamp(18px,2.6vw,34px);font:500 clamp(.78rem,1.25vw,1.02rem)/1 'Instrument Sans',system-ui,sans-serif;text-transform:uppercase;color:rgba(239,230,207,.82);white-space:nowrap}
+.t-sub-w{letter-spacing:.62em;padding-left:.62em}
+.t-rule{display:block;width:clamp(28px,6vw,84px);height:1px;background:linear-gradient(90deg,rgba(239,230,207,0),rgba(239,230,207,.7))}
+.t-rule.r{background:linear-gradient(270deg,rgba(239,230,207,0),rgba(239,230,207,.7))}
+.t-rule.l{transform-origin:right center}.t-rule.r{transform-origin:left center}
+[data-i=inner]{text-shadow:0 1px 2px rgba(0,0,0,.75)}
+button:focus-visible{outline:2px solid #F5F5F5;outline-offset:3px}
+button:active{transform:scale(.97);transition:transform .1s ease-out}
+</style>
+</helmet>
+<div ref="{{setRoot}}" role="region" aria-label="Opening animation" style="position: fixed; inset: 0; z-index: 200; background: {{rootBg}}; {{rootBlur}} color: {{textColor}}; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden; color-scheme: dark">
+<canvas data-i="relief" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: {{reliefBg}}"></canvas>
+<div data-i="frost" class="t-frost" aria-hidden="true"></div>
+<div data-i="inner" style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: calc(36px * {{spacing}}) calc(clamp(20px, 4vw, 64px) * {{spacing}}) calc(32px * {{spacing}})">
+<div data-i="edge" style="display: flex; justify-content: space-between; gap: 16px; font-size: calc(1rem * {{textSize}}); {{labelsShow}}"><span style="font-weight: 600">AI Full-stack Engineer</span><span style="display: inline-flex; align-items: center; gap: 16px">Portfolio — 2026 <span aria-hidden="true" style="font-size: 1.375rem">→</span></span></div>
+<div data-i="stage" style="position: relative; display: grid; place-items: center; ">
+<div class="t-lock" data-i="lock" style="--acc: {{accent}}; --ink: {{nameColor}}; width: min(calc(100vw - 112px), calc(520px * {{wordSize}}), 62vh)">
+<svg data-i="star" class="t-star a" viewBox="-100 -100 200 200" aria-hidden="true" style="fill: {{starColor}}; {{starsShow}}"><polygon points="-1.7,-81.3 11.6,-40.4 43.3,-74.3 30.5,-33.9 73.3,-47.9 40.1,-13.0 96.2,-0.9 42.2,9.3 84.8,50.7 31.3,31.9 35.5,70.6 9.5,42.8 3.4,80.5 -11.4,46.8 -42.4,80.3 -32.0,30.9 -69.0,39.3 -41.0,13.3 -87.4,-1.9 -44.9,-11.0 -73.5,-41.9 -32.2,-34.5 -47.7,-77.1 -12.4,-47.0"></polygon></svg>
+<svg data-i="ast" class="t-ast" viewBox="0 0 24 24" aria-hidden="true" style="{{signatureShow}}"><path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+<div data-i="sig" data-fit="1" class="t-row r1" style="{{signatureShow}}"><span aria-hidden="true">Tushar</span></div>
+<div data-i="word" data-fit="1" data-sy="1.06" class="t-row r2"><span aria-hidden="true"><sc-for list="{{letters}}" as="l" hint-placeholder-count="5"><span style="font-size: {{l.fs}}">{{l.ch}}</span></sc-for></span></div>
+<span data-i="sub" class="t-sub" aria-hidden="true" style="{{subShow}}"><span data-i="rule" class="t-rule l"></span><span data-i="subw" class="t-sub-w">{{subText}}</span><span data-i="rule" class="t-rule r"></span></span>
+</div>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; pointer-events: none">Tushar {{wordText}}, {{subText}}</span>
+</div>
+<div data-i="edge" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 10px; width: min(320px, 45%)">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase">loading the good stuff</span>
+<span style="display: block; height: 2px; border-radius: 2px; overflow: hidden; background: rgba(237,237,237,.2)"><span data-i="bar" style="display: block; height: 100%; background: #EDEDED; transform-origin: left"></span></span>
+</div>
+<div style="display: flex; align-items: flex-end; gap: 24px">
+<sc-if value="{{notStandalone}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{skip}}" style="min-height: 44px; padding: 0 18px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: 500 0.875rem 'Instrument Sans', sans-serif; cursor: pointer; white-space: nowrap">skip →</button></sc-if>
+<sc-if value="{{standalone}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{replay}}" style="min-height: 44px; padding: 0 18px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: 500 0.875rem 'Instrument Sans', sans-serif; cursor: pointer; white-space: nowrap">replay ↻</button></sc-if>
+<span aria-hidden="true" style="font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(3rem, 7vw, 6rem); line-height: 0.85; letter-spacing: 0.01em; color: #EFE6CF; font-variant-numeric: tabular-nums; {{counterShow}}">{{count}}</span>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"onReveal": {"editor": null}, "onDone": {"editor": null}, "word": {"editor": "text", "default": "SINGH", "section": "Opening"}, "subtitle": {"editor": "text", "default": "Portfolio", "section": "Opening"}, "show_subtitle": {"editor": "boolean", "default": true, "section": "Opening"}, "word_size": {"editor": "range", "default": 1, "min": 0.5, "max": 1.3, "step": 0.05, "unit": "\u00d7", "section": "Opening"}, "accent": {"editor": "color", "default": "#fa7319", "options": ["#fa7319", "#EDEDED", "#5FFFC4", "#F5F5F5"], "section": "Opening"}, "text_color": {"editor": "color", "default": "#EDEDED", "options": ["#F5F5F5", "#EDEDED", "#5FFFC4", "#FFFFFF"], "section": "Opening"}, "text_size": {"editor": "range", "default": 1, "min": 0.7, "max": 1.5, "step": 0.05, "unit": "\u00d7", "section": "Opening"}, "spacing": {"editor": "range", "default": 1, "min": 0, "max": 2.5, "step": 0.1, "unit": "\u00d7", "section": "Opening"}, "show_labels": {"editor": "boolean", "default": true, "section": "Opening"}, "show_signature": {"editor": "boolean", "default": true, "section": "Signature"}, "name_color": {"editor": "color", "default": "#fa7319", "options": ["#fa7319", "#EFE6CF", "#F5F5F5", "#E8462E"], "section": "Signature"}, "star_color": {"editor": "color", "default": "#EFE6CF", "options": ["#EFE6CF", "#fa7319", "#F5F5F5", "#2a2a2e"], "section": "Signature"}, "show_stars": {"editor": "boolean", "default": true, "section": "Signature"}, "show_counter": {"editor": "boolean", "default": true, "section": "Loader"}, "liquid": {"editor": "boolean", "default": true, "section": "Effects"}, "$preview": {"width": 1440, "height": 860}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { count: 100 };
+    this.setRoot = (el) => { this.root = el; };
+  }
+  componentDidMount() {
+    var n = 0;
+    var go = () => {
+      if (window.Motion && this.root) { this.liquify(); this.mountRelief(); this.play(); }
+      else if (n++ < 60) this.t = setTimeout(go, 80);
+      else this.finish(true);
+    };
+    go();
+    var gn = 0;
+    var gg = () => { if (window.OKAetherglint && this.root) this.mountRelief(); else if (gn++ < 150) this.gT = setTimeout(gg, 100); };
+    gg();
+    this.spot();
+    this.fit();
+    this.interact();
+    var fonts = document.fonts, refit = () => this.fit();
+    if (fonts && fonts.load) {
+      Promise.race([Promise.all([fonts.load('900 100px Archivo'), fonts.load('900 125% 100px Archivo')]), new Promise((r) => setTimeout(r, 2500))]).then(refit, refit);
+      this.onFonts = () => this.queueFit(40); fonts.addEventListener && fonts.addEventListener('loadingdone', this.onFonts);
+    }
+    var lock = this.root && this.root.querySelector('[data-i=lock]');
+    if (window.ResizeObserver && lock) { this.ro = new ResizeObserver(() => this.queueFit(60)); this.ro.observe(lock); }
+  }
+  spot() {
+    var self = this, reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var cur = { x: 0, y: 0, r: 0 }, tgt = { x: 0, y: 0, r: 0 }, last = 0, raf = 0, seen = false, upT = 0;
+    var el = () => self.root && self.root.querySelector('[data-i=frost]');
+    var paint = () => { var f = el(); if (!f) return; f.style.setProperty('--mx', cur.x.toFixed(1) + 'px'); f.style.setProperty('--my', cur.y.toFixed(1) + 'px'); f.style.setProperty('--r', cur.r.toFixed(1) + 'px'); };
+    var tick = (t) => {
+      var dt = Math.min(0.05, last ? (t - last) / 1000 : 0.016); last = t;
+      var kp = reduced ? 1 : 1 - Math.exp(-dt / 0.07), kr = reduced ? 1 : 1 - Math.exp(-dt / 0.16);
+      cur.x += (tgt.x - cur.x) * kp; cur.y += (tgt.y - cur.y) * kp; cur.r += (tgt.r - cur.r) * kr;
+      paint();
+      if (Math.abs(tgt.x - cur.x) + Math.abs(tgt.y - cur.y) + Math.abs(tgt.r - cur.r) > 0.3) raf = requestAnimationFrame(tick); else { raf = 0; last = 0; }
+    };
+    var kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    var size = () => Math.max(120, Math.min(200, Math.min(window.innerWidth, window.innerHeight) * 0.24));
+    var move = (e) => {
+      var b = self.root && self.root.getBoundingClientRect(); if (!b) return;
+      tgt.x = e.clientX - b.left; tgt.y = e.clientY - b.top;
+      if (!seen) { cur.x = tgt.x; cur.y = tgt.y; seen = true; } // first entry starts under the pointer, never sweeps in
+      if (e.pointerType !== 'touch' || e.buttons) tgt.r = size();
+      clearTimeout(upT); kick();
+    };
+    var down = (e) => { move(e); tgt.r = size(); kick(); };
+    var up = (e) => { if (e.pointerType === 'touch') { clearTimeout(upT); upT = setTimeout(() => { tgt.r = 0; kick(); }, 500); } };
+    var leave = (e) => { if (!e.relatedTarget) { tgt.r = 0; seen = false; kick(); } };
+    window.addEventListener('pointermove', move, { passive: true });
+    window.addEventListener('pointerdown', down, { passive: true });
+    window.addEventListener('pointerup', up, { passive: true });
+    window.addEventListener('pointercancel', up, { passive: true });
+    document.addEventListener('mouseout', leave);
+    this.spotStop = () => {
+      cancelAnimationFrame(raf); clearTimeout(upT);
+      window.removeEventListener('pointermove', move); window.removeEventListener('pointerdown', down);
+      window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+      document.removeEventListener('mouseout', leave);
+    };
+  }
+  interact() {
+    // the name answers the pointer: the block tilts toward it, SINGH's letters lift under it, the star turns with it,
+    // and a press flicks the star into a spin that winds down. Values ease from where they are, so any move can interrupt any other.
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var self = this, raf = 0, last = 0, spin = 0, vel = 0, inside = false;
+    var cur = { rx: 0, ry: 0, sq: 0, ax: 0, lift: [] }, tgt = { rx: 0, ry: 0, sq: 0, ax: 0, lift: [] }, pt = null;
+    var q = (sel) => self.root && self.root.querySelector(sel);
+    var letters = () => { var w = q('[data-i=word] > span'); return w ? Array.prototype.slice.call(w.children) : []; };
+    var aim = () => {
+      var lock = q('[data-i=lock]'); if (!lock || !pt) { tgt.rx = tgt.ry = tgt.ax = 0; tgt.lift = []; inside = false; return; }
+      var r = lock.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var dx = Math.max(-1, Math.min(1, (pt.x - cx) / (window.innerWidth / 2))), dy = Math.max(-1, Math.min(1, (pt.y - cy) / (window.innerHeight / 2)));
+      tgt.ry = dx * 9; tgt.rx = -dy * 7; tgt.ax = dx * 70;
+      inside = pt.x >= r.left && pt.x <= r.right && pt.y >= r.top && pt.y <= r.bottom;
+      tgt.lift = letters().map((el) => {
+        var b = el.getBoundingClientRect(), hx = Math.abs(pt.x - (b.left + b.width / 2)) / (b.width * 1.4), hy = Math.abs(pt.y - (b.top + b.height / 2)) / (b.height * 0.9);
+        var h = Math.max(0, 1 - hx) * Math.max(0, 1 - hy); return h * h * (3 - 2 * h);
+      });
+    };
+    var paint = () => {
+      var lock = q('[data-i=lock]'); if (!lock) return;
+      lock.style.transform = 'perspective(1100px) rotateX(' + cur.rx.toFixed(2) + 'deg) rotateY(' + cur.ry.toFixed(2) + 'deg) scale(' + (1 - cur.sq * 0.035).toFixed(4) + ')';
+      letters().forEach((el, i) => { var l = cur.lift[i] || 0; el.style.transform = l > 0.001 ? 'translateY(' + (-l * 0.08).toFixed(3) + 'em) scale(' + (1 + l * 0.06).toFixed(3) + ')' : ''; });
+      var poly = q('[data-i=star] polygon'); if (poly) poly.setAttribute('transform', 'rotate(' + ((cur.ax * 0.35 + spin) % 360).toFixed(2) + ')');
+      var ast = q('[data-i=ast] path'); if (ast) ast.setAttribute('transform', 'rotate(' + cur.ax.toFixed(2) + ' 12 12)');
+    };
+    var tick = (t) => {
+      var dt = Math.min(0.05, last ? (t - last) / 1000 : 0.016); last = t;
+      var k = 1 - Math.exp(-dt / 0.12), kl = 1 - Math.exp(-dt / 0.09), ks = 1 - Math.exp(-dt / 0.07), moving = 0;
+      ['rx', 'ry', 'ax'].forEach((n) => { cur[n] += (tgt[n] - cur[n]) * k; moving += Math.abs(tgt[n] - cur[n]); });
+      cur.sq += (tgt.sq - cur.sq) * ks; moving += Math.abs(tgt.sq - cur.sq) * 50;
+      var n = Math.max(cur.lift.length, tgt.lift.length);
+      for (var i = 0; i < n; i++) { var a = cur.lift[i] || 0, b = tgt.lift[i] || 0; cur.lift[i] = a + (b - a) * kl; moving += Math.abs(b - a) * 20; }
+      spin += vel * dt; vel *= Math.exp(-dt / 0.7); moving += Math.abs(vel) / 30;
+      paint();
+      if (moving > 0.02) raf = requestAnimationFrame(tick); else { raf = 0; last = 0; }
+    };
+    var kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    var move = (e) => { if (e.pointerType === 'touch' && !e.buttons) return; pt = { x: e.clientX, y: e.clientY }; aim(); kick(); };
+    var down = (e) => { pt = { x: e.clientX, y: e.clientY }; aim(); if (inside) { tgt.sq = 1; vel += 620; } kick(); };
+    var up = (e) => { tgt.sq = 0; if (e.pointerType === 'touch') { pt = null; aim(); } kick(); };
+    var leave = (e) => { if (!e.relatedTarget) { pt = null; aim(); tgt.sq = 0; kick(); } };
+    window.addEventListener('pointermove', move, { passive: true });
+    window.addEventListener('pointerdown', down, { passive: true });
+    window.addEventListener('pointerup', up, { passive: true });
+    window.addEventListener('pointercancel', up, { passive: true });
+    document.addEventListener('mouseout', leave);
+    this.interactStop = () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('pointermove', move); window.removeEventListener('pointerdown', down);
+      window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+      document.removeEventListener('mouseout', leave);
+    };
+  }
+  fit() {
+    var lock = this.root && this.root.querySelector('[data-i=lock]'); if (!lock) return;
+    var W = lock.clientWidth; if (!W) return;
+    Array.prototype.forEach.call(lock.querySelectorAll('[data-fit]'), (r) => {
+      var t = r.firstElementChild; if (!t) return;
+      t.style.fontSize = '100px'; t.style.transform = '';
+      var w = t.offsetWidth, h = t.offsetHeight; if (!w) return;
+      var f = 100 * W / w, k = +r.getAttribute('data-sy') || 1;
+      t.style.fontSize = f.toFixed(2) + 'px';
+      if (k !== 1) t.style.transform = 'scaleY(' + k + ')';
+      r.style.height = (h * f / 100 * k).toFixed(1) + 'px';
+    });
+  }
+  queueFit(ms) { clearTimeout(this.fT); this.fT = setTimeout(() => this.fit(), ms); }
+  componentDidUpdate() {
+    var p = this.props, fk = [p.word, p.word_size, p.show_signature].join('|');
+    if (fk !== this.fitKey) { this.fitKey = fk; this.queueFit(30); } // the block's shape only changes with these, not on counter ticks
+    clearTimeout(this.lqT); this.lqT = setTimeout(() => this.liquify(), 60);
+  }
+  mountRelief() {
+    var R = window.OKAetherglint, cv = this.root && this.root.querySelector('[data-i=relief]');
+    if (!R || !cv || this.reliefStop || this.props.onDone) return; // on Home the page's own grass shows through
+    var P = { background: '#060607', grassColor: '#303036', tipColor: '#9d9da5', flowerColor: '#fa7319', advanced: { litColor: '#66666e', hotColor: '#85858d', shadowColor: '#111113', rootColor: '#0b0b0d', stemColor: '#56565d', glowColor: '#18181b', rockColor: '#2b2b2e', rockLitColor: '#4a4a4f', rockDarkColor: '#131315' } };
+    this.reliefStop = R.mount(cv, cv, () => P) || null;
+  }
+  componentWillUnmount() {
+    clearTimeout(this.t); clearTimeout(this.t2); clearTimeout(this.gT); try { if (this.reliefStop) this.reliefStop(); } catch (e) {}
+    try { if (this.spotStop) this.spotStop(); } catch (e) {}
+    try { if (this.interactStop) this.interactStop(); } catch (e) {}
+    clearTimeout(this.fT); try { if (this.ro) this.ro.disconnect(); if (this.onFonts && document.fonts.removeEventListener) document.fonts.removeEventListener('loadingdone', this.onFonts); } catch (e) {}
+    try { if (this.ctl) this.ctl.stop(); } catch (e) {}
+  }
+  liquify() {
+    var root = this.root; if (!root) return;
+    var off = this.props.liquid === false;
+    var orange = (c) => /^rgba?\(255,\s*106,\s*36/.test(c || '');
+    var skip = { INPUT: 1, TEXTAREA: 1, SELECT: 1, OPTION: 1, CANVAS: 1, SCRIPT: 1, STYLE: 1 };
+    Array.prototype.forEach.call(root.querySelectorAll('*'), (el) => {
+      if (skip[el.tagName] || el.closest('svg')) return;
+      var cs = getComputedStyle(el), cl = el.classList;
+      if (cl.contains('lt') && (off || !orange(cs.color))) cl.remove('lt');
+      if (cl.contains('ls') && (off || !orange(cs.backgroundColor))) cl.remove('ls');
+      if (off) return;
+      if (!cl.contains('ls') && orange(cs.backgroundColor) && cs.animationName === 'none') cl.add('ls');
+      if (cl.contains('lt')) return;
+      var text = Array.prototype.some.call(el.childNodes, (n) => n.nodeType === 3 && n.textContent.trim());
+      var plain = (cs.backgroundImage === 'none' && /rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor)) || cl.contains('lk');
+      if (text && plain && cs.animationName === 'none' && orange(cs.color)) cl.add('lt');
+    });
+  }
+
+  play() {
+    var M = window.Motion, root = this.root;
+    var q = (s) => Array.prototype.slice.call(root.querySelectorAll(s));
+    var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (reduced) { if (this.props.onDone) this.finish(true); return; }
+    this.done = false;
+    // no clip-path while it shows: a clip-path would cut the frosted layer off from the page behind it
+    M.animate(root, { y: '0%', borderBottomLeftRadius: '0px', borderBottomRightRadius: '0px' }, { duration: 0 });
+    M.animate(root.querySelector('[data-i=inner]'), { y: 0, opacity: 1 }, { duration: 0 });
+    M.animate(root.querySelector('[data-i=bar]'), { scaleX: [0, 1] }, { duration: 2.2, ease: [0.65, 0, 0.25, 1] });
+    q('[data-i=star]').forEach((el, i) => M.animate(el, { scale: [0.35, 1], rotate: [i ? 30 : -30, 0], opacity: [0, 1] }, { duration: 1.1, delay: 0.05 + i * 0.12, ease: [0.22, 1, 0.36, 1] }));
+    q('[data-fit]').forEach((el, i) => M.animate(el, { y: [36, 0], opacity: [0, 1] }, { duration: 0.85, delay: 0.12 + i * 0.1, ease: [0.22, 1, 0.36, 1] }));
+    var ast = root.querySelector('[data-i=ast]'); if (ast) M.animate(ast, { rotate: [-120, 0], opacity: [0, 1] }, { duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] });
+    var rules = q('[data-i=rule]'), subw = root.querySelector('[data-i=subw]');
+    if (rules.length) M.animate(rules, { scaleX: [0, 1], opacity: [0, 1] }, { duration: 1.1, delay: 0.55, ease: [0.22, 1, 0.36, 1] });
+    if (subw) M.animate(subw, { opacity: [0, 1], letterSpacing: ['1.1em', '0.62em'], paddingLeft: ['1.1em', '0.62em'] }, { duration: 1.2, delay: 0.45, ease: [0.22, 1, 0.36, 1] });
+    this.setState({ count: 0 });
+    this.ctl = M.animate(0, 100, { duration: 2.2, ease: [0.65, 0, 0.25, 1], onUpdate: (v) => { var c = Math.round(v); if (c !== this.state.count) this.setState({ count: c }); } });
+    if (this.props.onDone) this.t2 = setTimeout(() => this.finish(), 2600);
+  }
+  finish(instant) {
+    if (this.done) return;
+    this.done = true;
+    clearTimeout(this.t2);
+    var M = window.Motion, root = this.root;
+    if (this.props.onReveal) this.props.onReveal();
+    if (!M || !root || instant) { if (this.props.onDone) this.props.onDone(); return; }
+    M.animate(root.querySelector('[data-i=inner]'), { y: [0, -90], opacity: [1, 0] }, { duration: 0.7, delay: 0.1, ease: [0.76, 0, 0.24, 1] });
+    M.animate(root, { y: ['0%', '-100%'], borderBottomLeftRadius: ['0px', '56px'], borderBottomRightRadius: ['0px', '56px'] }, { duration: 1, delay: 0.25, ease: [0.76, 0, 0.24, 1] })
+      .then(() => { if (this.props.onDone) this.props.onDone(); });
+  }
+  renderVals() {
+    var alone = !this.props.onDone, p = this.props;
+    var num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
+    var wordText = (typeof p.word === 'string' && p.word.trim()) ? p.word.trim() : 'SINGH';
+    var depth = [];
+    for (var i = 6; i >= 1; i--) depth.push({ x: (i * 1.5) + 'px', y: (i * 2) + 'px' });
+    return {
+      setRoot: this.setRoot, word: wordText.split(''), letters: wordText.split('').map((c, i, a) => ({ ch: c, fs: (a.length > 1 ? 0.8 + 0.2 * i / (a.length - 1) : 1).toFixed(3) + 'em' })), wordText: wordText, depth: depth, accent: p.accent || '#fa7319',
+      rootBg: alone ? 'radial-gradient(90% 70% at 50% 45%, #151413 0%, #0A0A0A 70%)' : 'transparent',
+      rootBlur: '',
+      reliefBg: alone ? '#060607 url(/_blob/f6186e02d6e25952d84e7fcb0c4c0035) center bottom / max(100%, 1200px) auto no-repeat' : 'none',
+      textColor: p.text_color || '#EDEDED', nameColor: p.name_color || '#fa7319', starColor: p.star_color || '#EFE6CF', starsShow: p.show_stars === false ? 'display: none' : '',
+      wordSize: num(p.word_size, 1), textSize: num(p.text_size, 1), spacing: num(p.spacing, 1),
+      labelsShow: p.show_labels === false ? 'visibility: hidden' : '',
+      signatureShow: p.show_signature === false ? 'display: none' : '',
+      counterShow: p.show_counter === false ? 'visibility: hidden' : '',
+      subText: (typeof p.subtitle === 'string' && p.subtitle.trim()) ? p.subtitle.trim() : 'Portfolio',
+      subShow: p.show_subtitle === false ? 'display: none' : '',
+      count: String(this.state.count).padStart(3, '0'),
+      standalone: alone, notStandalone: !alone,
+      skip: () => this.finish(),
+      replay: () => this.play()
+    };
+  }
+}
+</script>
+</body>
+</html>

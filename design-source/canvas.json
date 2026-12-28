@@ -1,0 +1,70 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Contact.dc.html": {
+      "expand": "fill",
+      "h": 1760,
+      "is_interactive": true,
+      "title": "say hi",
+      "w": 1440,
+      "x": 6080,
+      "y": 0
+    },
+    "Intro.dc.html": {
+      "h": 860,
+      "is_interactive": true,
+      "title": "opening animation",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 2700,
+      "is_interactive": true,
+      "title": "home",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Work.dc.html": {
+      "expand": "fill",
+      "h": 2220,
+      "is_interactive": true,
+      "title": "work",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-01T23:10:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "t_site"
+  ],
+  "notes": {
+    "t_site": {
+      "kind": "title1",
+      "maxW": 8000,
+      "text": "the site",
+      "w": 240,
+      "x": 0,
+      "y": -280
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Intro.dc.html",
+    "Work.dc.html",
+    "Contact.dc.html"
+  ],
+  "pages": [],
+  "title": "Tushar Singh — Portfolio v2"
+}
