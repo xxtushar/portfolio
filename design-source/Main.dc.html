@@ -236,7 +236,8 @@ class Component extends DCLogic {
     go();
     // the grass starts on its own, whether or not the motion library arrives
     var gn = 0;
-    var gg = () => { if (window.OKAetherglint && this.root) this.mountRelief(); else if (gn++ < 150) this.gT = setTimeout(gg, 100); };
+    // while the opening covers the page it runs its own grass; Home's starts once you've slid in, so only one scene runs at a time
+    var gg = () => { if (this.state.intro) { this.gT = setTimeout(gg, 250); return; } if (window.OKAetherglint && this.root) this.mountRelief(); else if (gn++ < 150) this.gT = setTimeout(gg, 100); };
     gg();
     if (this.mountAvatar) this.mountAvatar();
     var mn = 0;
@@ -365,7 +366,7 @@ class Component extends DCLogic {
     this.M = M;
     this.reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     this.initRipple();
-    this.mountRelief();
+    if (!this.state.intro) this.mountRelief(); // otherwise the grass timer above starts it once the opening has gone
     this.liquify();
     this.alive();
     if (this.reduced) return;

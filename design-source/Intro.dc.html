@@ -289,7 +289,7 @@ class Component extends DCLogic {
   }
   mountRelief() {
     var R = window.OKAetherglint, cv = this.root && this.root.querySelector('[data-i=relief]');
-    if (!R || !cv || this.reliefStop || this.props.onDone) return; // on Home the page's own grass shows through
+    if (!R || !cv || this.reliefStop) return; // the opening is its own page: it always has its own grass, and Home stays hidden behind it
     var P = { background: '#060607', grassColor: '#303036', tipColor: '#9d9da5', flowerColor: '#fa7319', advanced: { litColor: '#66666e', hotColor: '#85858d', shadowColor: '#111113', rootColor: '#0b0b0d', stemColor: '#56565d', glowColor: '#18181b', rockColor: '#2b2b2e', rockLitColor: '#4a4a4f', rockDarkColor: '#131315' } };
     this.reliefStop = R.mount(cv, cv, () => P) || null;
   }
@@ -355,9 +355,9 @@ class Component extends DCLogic {
     for (var i = 6; i >= 1; i--) depth.push({ x: (i * 1.5) + 'px', y: (i * 2) + 'px' });
     return {
       setRoot: this.setRoot, word: wordText.split(''), letters: wordText.split('').map((c, i, a) => ({ ch: c, fs: (a.length > 1 ? 0.8 + 0.2 * i / (a.length - 1) : 1).toFixed(3) + 'em' })), wordText: wordText, depth: depth, accent: p.accent || '#fa7319',
-      rootBg: alone ? 'radial-gradient(90% 70% at 50% 45%, #151413 0%, #0A0A0A 70%)' : 'transparent',
+      rootBg: '#060607',
       rootBlur: '',
-      reliefBg: alone ? '#060607 url(/_blob/f6186e02d6e25952d84e7fcb0c4c0035) center bottom / max(100%, 1200px) auto no-repeat' : 'none',
+      reliefBg: '#060607 url(/_blob/f6186e02d6e25952d84e7fcb0c4c0035) center bottom / max(100%, 1200px) auto no-repeat',
       textColor: p.text_color || '#EDEDED', nameColor: p.name_color || '#fa7319', starColor: p.star_color || '#EFE6CF', starsShow: p.show_stars === false ? 'display: none' : '',
       wordSize: num(p.word_size, 1), textSize: num(p.text_size, 1), spacing: num(p.spacing, 1),
       labelsShow: p.show_labels === true ? '' : 'visibility: hidden',
