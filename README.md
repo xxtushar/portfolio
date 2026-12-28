@@ -1,4 +1,4 @@
-# Tushar Singh — Portfolio v2
+# Tushar Singh — Portfolio 
 
 A static site: plain HTML, CSS and JavaScript. No build step and no framework. It was exported from the Claude Design canvas "Tushar Singh — Portfolio v2" on 28 Dec 2026, and matches that design as of that date.
 
