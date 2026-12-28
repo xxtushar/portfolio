@@ -26,7 +26,7 @@ Any static host works with this folder as it is:
 
 - **Vercel / Netlify:** import the folder or repo. There's no build command, and the output directory is `.` (the root).
 - **GitHub Pages:** push the folder and turn on Pages for the branch root.
-- To point `tushar-singh.dev` at it, add the domain in your host's settings.
+- **Live site:** https://tusharsingh.runs-on.dev, hosted on Vercel. Every push to `main` deploys there automatically.
 
 ## What's where
 
