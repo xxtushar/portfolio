@@ -51,11 +51,11 @@ Any static host works with this folder as it is:
 
 ## The opening animation
 
-- It plays once per browser. Clear the `localStorage` key `ts-intro` to see it again.
+- It shows once per browser and stays until the visitor slides the orange knob under the name ("slide to enter"). A tap on the knob, Enter or the right arrow key also enters. A short drag springs back. Clear the `localStorage` key `ts-intro` to see it again.
 - The live grass sits behind a frosted layer, and a soft clear circle follows the cursor (or a finger, while touching).
 - The name is a poster-style block: "TUSHAR" and "SINGH" in Archivo Black, each line fitted to the same width, with SINGH's letters growing from S to H. A cream starburst and an asterisk sit behind it, and the PORTFOLIO line sits underneath.
 - The name reacts to the pointer: the block tilts toward it, SINGH's letters lift under it, and a press flicks the star into a spin.
-- With reduced motion turned on, all of this stays still.
+- With reduced motion turned on, all of this stays still, and the slide control still works.
 
 ## Links on the site
 

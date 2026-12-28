@@ -489,6 +489,7 @@ class Component extends DCLogic {
     this.spot();
     this.fit();
     this.interact();
+    this.slider();
     var fonts = document.fonts, refit = () => this.fit();
     if (fonts && fonts.load) {
       Promise.race([Promise.all([fonts.load('900 100px Archivo'), fonts.load('900 125% 100px Archivo')]), new Promise((r) => setTimeout(r, 2500))]).then(refit, refit);
@@ -531,6 +532,70 @@ class Component extends DCLogic {
       window.removeEventListener('pointermove', move); window.removeEventListener('pointerdown', down);
       window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
       document.removeEventListener('mouseout', leave);
+    };
+  }
+  slider() {
+    // 1:1 drag with the grab offset kept; on release the throw is projected forward (Apple's deceleration formula) and decides
+    // enter vs. return, then a critically damped spring carries on at the finger's speed. A tap, Enter or the right arrow slides it through.
+    var self = this, q = (s) => self.root && self.root.querySelector(s);
+    var knob = q('[data-i=knob]'), track = q('[data-i=track]'), hint = q('[data-i=hint]');
+    if (!knob || !track) return;
+    var x = 0, v = 0, raf = 0, last = 0, target = null, grab = 0, hist = [], held = false, moved = 0, entered = false, dragged = false, sx = 0;
+    var max = () => Math.max(0, track.clientWidth - knob.offsetWidth - 8);
+    var reduced = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var band = (o, d) => (o * d * 0.55) / (d + 0.55 * Math.abs(o));
+    var paint = () => { knob.style.transform = 'translateX(' + x.toFixed(2) + 'px) scale(' + (held ? 0.96 : 1) + ')'; if (hint) hint.style.opacity = String(Math.max(0, 1 - (x / (max() || 1)) * 1.6)); };
+    var step = (t) => { // spring: damping ratio 1, response 0.34s
+      var dt = Math.min(0.12, last ? (t - last) / 1000 : 0.016); last = t;
+      var w = 2 * Math.PI / 0.34, n = Math.ceil(dt / 0.004), h = dt / n; // real elapsed time, in small steps, so slow frames don't slow the spring
+      for (var i = 0; i < n; i++) { var a = -w * w * (x - target) - 2 * w * v; v += a * h; x += v * h; }
+      paint();
+      if (Math.abs(x - target) < 0.4 && Math.abs(v) < 8) { x = target; v = 0; paint(); raf = 0; last = 0; var done = self.knobDone; self.knobDone = null; if (done) done(); return; }
+      raf = requestAnimationFrame(step);
+    };
+    var springTo = (to, vel, then) => { cancelAnimationFrame(raf); target = to; v = vel || 0; last = 0; self.knobDone = then || null; if (reduced()) { x = to; v = 0; paint(); self.knobDone = null; if (then) then(); return; } raf = requestAnimationFrame(step); };
+    var enter = (vel) => {
+      if (entered || self.done) return; entered = true;
+      springTo(max(), Math.max(vel || 0, 900), () => {
+        if (self.props.onDone) self.finish(reduced());
+        else setTimeout(() => { entered = false; springTo(0, 0); self.play(); }, 450); // on its own artboard: slide again to replay
+      });
+    };
+    var down = (e) => {
+      if (entered || self.done || (e.button !== undefined && e.button !== 0)) return;
+      cancelAnimationFrame(raf); raf = 0; held = true; moved = 0; knob.classList.add('held');
+      try { knob.setPointerCapture(e.pointerId); } catch (er) {}
+      dragged = false; sx = x; grab = e.clientX - x; hist = [{ x: x, t: performance.now() }]; paint();
+    };
+    var move = (e) => {
+      if (!held) return;
+      var m = max(), raw = e.clientX - grab; moved = Math.max(moved, Math.abs(raw - sx));
+      x = raw < 0 ? band(raw, 60) : raw > m ? m + band(raw - m, 60) : raw;
+      var now = performance.now(); hist.push({ x: x, t: now }); while (hist.length > 2 && now - hist[0].t > 100) hist.shift();
+      paint();
+    };
+    var up = (e) => {
+      if (!held) return; held = false; knob.classList.remove('held');
+      var a = hist[0], b = hist[hist.length - 1], vel = a && b && b.t > a.t ? (b.x - a.x) / ((b.t - a.t) / 1000) : 0;
+      if (moved < 6) { paint(); return; } // a tap: the click that follows slides it through
+      dragged = true;
+      var m = max(), proj = x + (vel / 1000) * 0.998 / (1 - 0.998);
+      if (proj >= m * 0.62 && vel > -200) enter(vel); else springTo(0, vel);
+    };
+    var click = () => { if (dragged) { dragged = false; return; } enter(0); }; // tap, Enter or Space
+    var key = (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); enter(0); } };
+    knob.addEventListener('pointerdown', down);
+    knob.addEventListener('pointermove', move);
+    knob.addEventListener('pointerup', up);
+    knob.addEventListener('pointercancel', up);
+    knob.addEventListener('click', click);
+    knob.addEventListener('keydown', key);
+    this.resetKnob = () => { entered = false; held = false; cancelAnimationFrame(raf); raf = 0; x = 0; v = 0; paint(); };
+    this.sliderStop = () => {
+      cancelAnimationFrame(raf);
+      knob.removeEventListener('pointerdown', down); knob.removeEventListener('pointermove', move);
+      knob.removeEventListener('pointerup', up); knob.removeEventListener('pointercancel', up);
+      knob.removeEventListener('click', click); knob.removeEventListener('keydown', key);
     };
   }
   interact() {
@@ -616,6 +681,7 @@ class Component extends DCLogic {
     clearTimeout(this.t); clearTimeout(this.t2); clearTimeout(this.gT); try { if (this.reliefStop) this.reliefStop(); } catch (e) {}
     try { if (this.spotStop) this.spotStop(); } catch (e) {}
     try { if (this.interactStop) this.interactStop(); } catch (e) {}
+    try { if (this.sliderStop) this.sliderStop(); } catch (e) {}
     clearTimeout(this.fT); try { if (this.ro) this.ro.disconnect(); if (this.onFonts && document.fonts.removeEventListener) document.fonts.removeEventListener('loadingdone', this.onFonts); } catch (e) {}
     try { if (this.ctl) this.ctl.stop(); } catch (e) {}
   }
@@ -642,21 +708,17 @@ class Component extends DCLogic {
     var M = window.Motion, root = this.root;
     var q = (s) => Array.prototype.slice.call(root.querySelectorAll(s));
     var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    if (reduced) { if (this.props.onDone) this.finish(true); return; }
-    this.done = false;
+    this.done = false; this.resetKnob && this.resetKnob();
+    if (reduced) return; // everything is already in place; the opening still waits for the slide
     // no clip-path while it shows: a clip-path would cut the frosted layer off from the page behind it
     M.animate(root, { y: '0%', borderBottomLeftRadius: '0px', borderBottomRightRadius: '0px' }, { duration: 0 });
     M.animate(root.querySelector('[data-i=inner]'), { y: 0, opacity: 1 }, { duration: 0 });
-    M.animate(root.querySelector('[data-i=bar]'), { scaleX: [0, 1] }, { duration: 2.2, ease: [0.65, 0, 0.25, 1] });
     q('[data-i=star]').forEach((el, i) => M.animate(el, { scale: [0.35, 1], rotate: [i ? 30 : -30, 0], opacity: [0, 1] }, { duration: 1.1, delay: 0.05 + i * 0.12, ease: [0.22, 1, 0.36, 1] }));
     q('[data-fit]').forEach((el, i) => M.animate(el, { y: [36, 0], opacity: [0, 1] }, { duration: 0.85, delay: 0.12 + i * 0.1, ease: [0.22, 1, 0.36, 1] }));
     var ast = root.querySelector('[data-i=ast]'); if (ast) M.animate(ast, { rotate: [-120, 0], opacity: [0, 1] }, { duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] });
     var rules = q('[data-i=rule]'), subw = root.querySelector('[data-i=subw]');
     if (rules.length) M.animate(rules, { scaleX: [0, 1], opacity: [0, 1] }, { duration: 1.1, delay: 0.55, ease: [0.22, 1, 0.36, 1] });
     if (subw) M.animate(subw, { opacity: [0, 1], letterSpacing: ['1.1em', '0.62em'], paddingLeft: ['1.1em', '0.62em'] }, { duration: 1.2, delay: 0.45, ease: [0.22, 1, 0.36, 1] });
-    this.setState({ count: 0 });
-    this.ctl = M.animate(0, 100, { duration: 2.2, ease: [0.65, 0, 0.25, 1], onUpdate: (v) => { var c = Math.round(v); if (c !== this.state.count) this.setState({ count: c }); } });
-    if (this.props.onDone) this.t2 = setTimeout(() => this.finish(), 2600);
   }
   finish(instant) {
     if (this.done) return;
@@ -682,12 +744,13 @@ class Component extends DCLogic {
       reliefBg: alone ? '#060607 url(assets/img/grass-still.jpg) center bottom / max(100%, 1200px) auto no-repeat' : 'none',
       textColor: p.text_color || '#EDEDED', nameColor: p.name_color || '#fa7319', starColor: p.star_color || '#EFE6CF', starsShow: p.show_stars === false ? 'display: none' : '',
       wordSize: num(p.word_size, 1), textSize: num(p.text_size, 1), spacing: num(p.spacing, 1),
-      labelsShow: p.show_labels === false ? 'visibility: hidden' : '',
+      labelsShow: p.show_labels === true ? '' : 'visibility: hidden',
       signatureShow: p.show_signature === false ? 'display: none' : '',
       counterShow: p.show_counter === false ? 'visibility: hidden' : '',
       subText: (typeof p.subtitle === 'string' && p.subtitle.trim()) ? p.subtitle.trim() : 'Portfolio',
       subShow: p.show_subtitle === false ? 'display: none' : '',
-      count: String(this.state.count).padStart(3, '0'),
+      enterLabel: (typeof p.enter_label === 'string' && p.enter_label.trim()) ? p.enter_label.trim() : 'slide to enter',
+      enterAria: alone ? 'Slide right, or press Enter, to replay the opening' : 'Slide right, or press Enter, to enter the site',
       standalone: alone, notStandalone: !alone,
       skip: () => this.finish(),
       replay: () => this.play()

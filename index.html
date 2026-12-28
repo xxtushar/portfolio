@@ -47,8 +47,8 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .page .display,.page .name,.page .title{text-shadow:0 1px 0 #d6d6d6,0 2px 0 #b4b4b4,0 3px 0 #939393,0 4px 0 #727272,0 9px 18px rgba(0,0,0,.7)}
 .page .twinkle,.page .pulse,.page .r,.page .spin,.page .scan,.page .lt,.page .ls{animation:none!important}
 /* ── type: one thin display voice, size-specific tracking (Apple: tighten large, loosen small) ── */
-.page .name{font-family:Montserrat,'Inter Tight',sans-serif!important;font-weight:100!important;font-size:calc(clamp(3.25rem,11vw,6.25rem) * var(--hz,1))!important;letter-spacing:-.04em!important;line-height:1!important}
-.page .display{font-family:Montserrat,'Inter Tight',sans-serif!important;font-weight:200!important;font-size:calc(clamp(2rem,5vw,3rem) * var(--hz,1));letter-spacing:-.03em;line-height:1.08}
+.page .name{font-family:Montserrat,'Inter Tight',sans-serif!important;font-weight:100!important;font-size:calc(clamp(2.5rem,8vw,4.25rem) * var(--hz,1))!important;letter-spacing:-.04em!important;line-height:1!important}
+.page .display{font-family:Montserrat,'Inter Tight',sans-serif!important;font-weight:200!important;font-size:calc(clamp(1.625rem,3.6vw,2.125rem) * var(--hz,1));letter-spacing:-.025em;line-height:1.08}
 .page .title{font-family:Montserrat,'Inter Tight',sans-serif;font-weight:600;letter-spacing:-.015em}
 .page .eyebrow{letter-spacing:.08em}
 .page p{letter-spacing:0}
@@ -109,7 +109,7 @@ button:active,.chip:active{transform:scale(.97);transition:transform .1s ease-ou
 .page .cert-tick{display:inline-grid;place-items:center;width:16px;height:16px;margin-right:6px;border-radius:50%;background:var(--acc);color:#0A0A0A;font-size:10px;font-weight:800;line-height:1;text-shadow:none}
 /* name: one weight, two tones, an orange full stop. Simple, flat, no hover */
 .page .name-3d{margin-top:22px}
-.page #hero-h{margin:0!important;padding:0 .04em .08em;font-family:Montserrat,sans-serif!important;font-size:calc(clamp(3rem,9.6vw,6.25rem) * var(--hz,1))!important;line-height:1!important;letter-spacing:-.05em!important;font-weight:500!important;color:#F4F3EF!important;-webkit-text-fill-color:currentColor;background:none!important;white-space:nowrap;text-shadow:0 12px 34px rgba(0,0,0,.55)!important}
+.page #hero-h{margin:0!important;padding:0 .04em .08em;font-family:Montserrat,sans-serif!important;font-size:calc(clamp(2.5rem,7.5vw,4.5rem) * var(--hz,1))!important;line-height:1!important;letter-spacing:-.05em!important;font-weight:500!important;color:#F4F3EF!important;-webkit-text-fill-color:currentColor;background:none!important;white-space:nowrap;text-shadow:0 12px 34px rgba(0,0,0,.55)!important}
 .page #hero-h .n2{color:rgba(244,243,239,.5)}
 .page #hero-h .n-dot{color:var(--acc)}
 @media (max-width:520px){.page #hero-h{white-space:normal}}
@@ -150,6 +150,18 @@ body{margin:0}
 /* frosted layer over the live grass; a soft clear spot follows the pointer so the blades can be seen reacting */
 .t-frost{position:absolute;inset:0;pointer-events:none;--mx:50%;--my:50%;--r:0px;background:rgba(10,10,12,.24);-webkit-backdrop-filter:blur(12px) saturate(108%) brightness(.86);backdrop-filter:blur(12px) saturate(108%) brightness(.86);-webkit-mask-image:radial-gradient(circle at var(--mx) var(--my),rgba(0,0,0,.12) 0,rgba(0,0,0,.12) calc(var(--r) * .38),#000 var(--r));mask-image:radial-gradient(circle at var(--mx) var(--my),rgba(0,0,0,.12) 0,rgba(0,0,0,.12) calc(var(--r) * .38),#000 var(--r))}
 @media (prefers-reduced-transparency:reduce){.t-frost{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(10,10,12,.84);-webkit-mask-image:none;mask-image:none}}
+/* slide to enter: a glass track, an orange knob that follows the finger 1:1 and springs home unless it's thrown far enough */
+[data-i=stage]{grid-auto-flow:row}
+.t-enter{margin-top:clamp(30px,5.5vh,56px);display:flex;justify-content:center}
+.t-track{position:relative;width:min(300px,76vw);height:56px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 30px rgba(0,0,0,.25);-webkit-user-select:none;user-select:none;touch-action:none}
+.t-hint{position:absolute;inset:0;display:grid;place-items:center;padding-left:46px;pointer-events:none}
+.t-hint span{font:500 .78rem/1 'Instrument Sans',system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(239,230,207,.66);background:linear-gradient(90deg,rgba(239,230,207,.66) 0%,rgba(239,230,207,.66) 40%,#FFF8E8 50%,rgba(239,230,207,.66) 60%,rgba(239,230,207,.66) 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:t-sheen 3.2s linear infinite}
+@keyframes t-sheen{from{background-position:100% 0}to{background-position:-150% 0}}
+.t-knob{position:absolute;left:4px;top:4px;width:48px;height:48px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#0A0A0A;cursor:grab;touch-action:none;box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35);will-change:transform}
+.t-knob.held{cursor:grabbing}
+.t-knob:focus-visible{outline:2px solid #EFE6CF;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.t-hint span{animation:none;-webkit-text-fill-color:rgba(239,230,207,.7)}}
+@media (prefers-reduced-transparency:reduce){.t-track{-webkit-backdrop-filter:none;backdrop-filter:none;background:#1a1a1c}}
 /* PORTFOLIO: a quiet, widely tracked line between two hairlines */
 .t-sub{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,26px);margin-top:clamp(18px,2.6vw,34px);font:500 clamp(.78rem,1.25vw,1.02rem)/1 'Instrument Sans',system-ui,sans-serif;text-transform:uppercase;color:rgba(239,230,207,.82);white-space:nowrap}
 .t-sub-w{letter-spacing:.62em;padding-left:.62em}
@@ -186,7 +198,7 @@ button:active{transform:scale(.97);transition:transform .1s ease-out}
 <canvas data-i="relief" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: none"></canvas>
 <div data-i="frost" class="t-frost" aria-hidden="true"></div>
 <div data-i="inner" style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: calc(36px * 1) calc(clamp(20px, 4vw, 64px) * 1) calc(32px * 1)">
-<div data-i="edge" style="display: flex; justify-content: space-between; gap: 16px; font-size: calc(1rem * 1); "><span style="font-weight: 600">AI Full-stack Engineer</span><span style="display: inline-flex; align-items: center; gap: 16px">Portfolio — 2026 <span aria-hidden="true" style="font-size: 1.375rem">→</span></span></div>
+<div data-i="edge" style="display: flex; justify-content: space-between; gap: 16px; font-size: calc(1rem * 1); visibility: hidden"><span style="font-weight: 600">AI Full-stack Engineer</span><span style="display: inline-flex; align-items: center; gap: 16px">Portfolio — 2026 <span aria-hidden="true" style="font-size: 1.375rem">→</span></span></div>
 <div data-i="stage" style="position: relative; display: grid; place-items: center; ">
 <div class="t-lock" data-i="lock" style="--acc: #fa7319; --ink: #fa7319; width: min(calc(100vw - 112px), calc(520px * 1), 62vh)">
 <svg data-i="star" class="t-star a" viewBox="-100 -100 200 200" aria-hidden="true" style="fill: #EFE6CF; "><polygon points="-1.7,-81.3 11.6,-40.4 43.3,-74.3 30.5,-33.9 73.3,-47.9 40.1,-13.0 96.2,-0.9 42.2,9.3 84.8,50.7 31.3,31.9 35.5,70.6 9.5,42.8 3.4,80.5 -11.4,46.8 -42.4,80.3 -32.0,30.9 -69.0,39.3 -41.0,13.3 -87.4,-1.9 -44.9,-11.0 -73.5,-41.9 -32.2,-34.5 -47.7,-77.1 -12.4,-47.0"></polygon></svg>
@@ -196,18 +208,14 @@ button:active{transform:scale(.97);transition:transform .1s ease-out}
 <span data-i="sub" class="t-sub" aria-hidden="true" style=""><span data-i="rule" class="t-rule l"></span><span data-i="subw" class="t-sub-w">Portfolio</span><span data-i="rule" class="t-rule r"></span></span>
 </div>
 <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; pointer-events: none">Tushar SINGH, Portfolio</span>
-</div>
-<div data-i="edge" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
-<div style="display: flex; flex-direction: column; gap: 10px; width: min(320px, 45%)">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase">loading the good stuff</span>
-<span style="display: block; height: 2px; border-radius: 2px; overflow: hidden; background: rgba(237,237,237,.2)"><span data-i="bar" style="display: block; height: 100%; background: #EDEDED; transform-origin: left"></span></span>
-</div>
-<div style="display: flex; align-items: flex-end; gap: 24px">
-<button type="button" data-on-click="skip" style="min-height: 44px; padding: 0 18px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: 500 0.875rem 'Instrument Sans', sans-serif; cursor: pointer; white-space: nowrap">skip →</button>
-
-<span aria-hidden="true" style="font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(3rem, 7vw, 6rem); line-height: 0.85; letter-spacing: 0.01em; color: #EFE6CF; font-variant-numeric: tabular-nums; "><span data-h="count">100</span></span>
+<div data-i="enter" class="t-enter" style="--acc: #fa7319">
+<div data-i="track" class="t-track">
+<span data-i="hint" class="t-hint" aria-hidden="true"><span>slide to enter</span></span>
+<button type="button" data-i="knob" class="t-knob" aria-label="Slide right, or press Enter, to enter the site"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
 </div>
 </div>
+</div>
+<div data-i="edge" aria-hidden="true" style="height: 44px"></div>
 </div>
 </div></template>
 
@@ -217,17 +225,13 @@ button:active{transform:scale(.97);transition:transform .1s ease-out}
 <div data-av="" role="img" aria-label="Avatar of Tushar Singh — it follows your cursor; tap it" style="width: 152px; height: 152px; border-radius: 50%; overflow: hidden; cursor: pointer; background: #666360 url(assets/img/avatar-still.svg) center / cover no-repeat; box-shadow: 0 0 0 1px rgba(255,255,255,.16), 0 24px 60px -20px rgba(0,0,0,.75)"></div>
 </div>
 <div class="name-3d"><h1 id="hero-h" class="name" aria-label="Tushar Singh" style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 100; letter-spacing: -1.4px; font-size: 100px"><span class="n1">Tushar</span> <span class="n2">Singh</span><span class="n-dot" aria-hidden="true">.</span></h1><div class="name-mesh" aria-hidden="true"><canvas></canvas></div></div>
-<p style="margin: 20px 0 0; font-size: calc(1.1875rem * var(--tz, 1)); font-family: Montserrat, sans-serif; font-weight: 500; letter-spacing: -.01em">AI Full-stack Engineer</p>
+<p style="margin: 20px 0 0; font-size: calc(1.1875rem * var(--tz, 1)); font-family: Playfair Display, serif; font-weight: 500; letter-spacing: -.01em">AI Fullstack Builder</p>
 
 <div style="margin-top: 20px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 6px 6px 16px; border-radius: 12px; background: #EDEDED; color: #0D0D0D">
 <span class="mono" style="font-size: calc(0.9375rem * var(--tz, 1)); font-weight: 700">% npx hey-tushar</span>
 <button type="button" data-on-click="copyNpx" aria-label="Copy the command" style="min-width: 44px; height: 36px; padding: 0 10px; border-radius: 8px; border: 0; background: rgba(13,13,13,.14); color: #0D0D0D; font: 500 0.75rem 'JetBrains Mono', monospace; cursor: pointer"><span data-h="npxLabel">copy</span></button><span class="vh" role="status" aria-live="polite"><span data-h="npxStatus"></span></span>
 </div>
 <p style="margin: 28px 0 0; max-width: 58ch; color: var(--dmu); font-size: calc(1.0625rem * var(--tz, 1)); line-height: 1.65; text-wrap: pretty">I build full-stack products with AI in the loop. The latest is ResumeIQ, a resume analyser on Next.js, pgvector and Claude. Before that, a car-damage detection model and an Excel-to-MySQL import toolkit used by a PG platform’s admin panel.</p>
-<ul aria-label="Highlights" style="list-style: none; margin: 28px 0 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
-<li class="glass" style="padding: 18px 16px; border-radius: 16px"><div class="title" style="font-size: calc(1.375rem * var(--hz, 1))">100+ users</div><div style="margin-top: 4px; color: var(--dmu); font-size: calc(0.875rem * var(--tz, 1))">on Pourfect, my own product</div></li>
-<li class="glass" style="padding: 18px 16px; border-radius: 16px"><div class="title" style="font-size: calc(1.375rem * var(--hz, 1))">4 shipped projects</div><div style="margin-top: 4px; color: var(--dmu); font-size: calc(0.875rem * var(--tz, 1))">from computer vision to an npm package</div></li>
-</ul>
 </section>
 
 <section class="card" aria-labelledby="xp-h" style="position: relative; padding: calc(48px * var(--sp, 1)) 0 calc(24px * var(--sp, 1)); --hc: #F5F5F5; --dfg: #EDEDED; --dmu: color-mix(in srgb, #EDEDED 82%, transparent); color: var(--dfg); --hz: 1; --tz: 1; --sp: 1">
